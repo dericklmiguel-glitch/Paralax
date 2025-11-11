@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página com Parallax e Efeito 3D</title>
+  <style>
+    :root{
+      --bg:#0f1720;
+      --accent:#10b981;
+      --text-light:#e6eef6;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:var(--bg);color:var(--text-light);overflow-x:hidden}
+
+    header{position:fixed;top:0;left:0;right:0;z-index:50;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.4);backdrop-filter:blur(6px)}
+    header a{color:var(--text-light);margin-left:16px;text-decoration:none;font-weight:600}
+
+    main{margin-top:90px}
+
+    /* Seção de introdução */
+    .intro {
+      text-align: center;
+      padding: 100px 20px 60px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .intro h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .intro p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--text-light);
+      opacity: 0.9;
+    }
+
+    /* Efeito parallax e camadas */
+    .parallax{
+      position:relative;
+      height:100vh;
+      perspective:1000px;
+      overflow:hidden;
+    }
+    .parallax-layer{
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      transform-style:preserve-3d;
+      transition:transform 0.2s ease-out;
+    }
+    .parallax-layer.bg{z-index:1;transform:translateZ(-300px) scale(1.3)}
+    .parallax-layer.mid{z-index:2;transform:translateZ(-150px) scale(1.15)}
+    .parallax-layer.fg{z-index:3;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,0.35)}
+
+    .fg h1{font-size:clamp(2rem,5vw,4rem);margin-bottom:12px}
+    .fg p{max-width:700px;margin:auto;font-size:1rem}
+
+    section.content{padding:60px 20px;max-width:1000px;margin:auto;text-align:center}
+    section.content h2{margin-bottom:16px;color:var(--accent)}
+
+    footer{text-align:center;padding:30px 10px;font-size:0.9rem;opacity:0.7}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Parallax 3D</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Seção explicando o efeito Parallax -->
+    <section class="intro">
+      <h1>O que é o efeito Parallax?</h1>
+      <p>O parallax é uma técnica visual usada em design e desenvolvimento web para criar uma sensação de profundidade. 
+      Ele ocorre quando o plano de fundo se move em uma velocidade diferente do plano de frente, 
+      imitando a percepção humana de distância e movimento 3D. Isso torna o site mais imersivo e dinâmico.</p>
+     
+
+    <!-- Primeira imagem -->
+    <div class="parallax">
+      <div class="parallax-layer bg" style="background-image:url('https://static0.srcdn.com/wordpress/wp-content/uploads/2025/03/kratos-screaming-in-god-of-war-ragnarok.jpg?w=1600&h=900&fit=crop')"></div>
+      <div class="parallax-layer mid" style="background-image:url('https://static0.srcdn.com/wordpress/wp-content/uploads/2025/03/kratos-screaming-in-god-of-war-ragnarok.jpg?w=1600&h=900&fit=crop')"></div>
+      <div class="parallax-layer fg">
+        <div>
+          <h1>Kratos em 3D 😎</h1>
+          <p>Mova o mouse para sentir a profundidade e o movimento 3D dinâmico.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segunda imagem -->
+    <div class="parallax">
+      <div class="parallax-layer bg" style="background-image:url('https://aventurasnahistoria.com.br/wp-content/uploads/2024/09/seu-madruga.jpg')"></div>
+      <div class="parallax-layer mid" style="background-image:url('https://aventurasnahistoria.com.br/wp-content/uploads/2024/09/seu-madruga.jpg')"></div>
+      <div class="parallax-layer fg">
+        <div>
+          <h1>Seu Madruga em 3D 😎</h1>
+          <p>Todas as imagens agora reagem ao movimento do mouse.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Terceira imagem -->
+    <div class="parallax">
+      <div class="parallax-layer bg" style="background-image:url('https://pm1.aminoapps.com/6204/054d9612b2abac880902002dd75c5049e52bef4d_hq.jpg')"></div>
+      <div class="parallax-layer mid" style="background-image:url('https://pm1.aminoapps.com/6204/054d9612b2abac880902002dd75c5049e52bef4d_hq.jpg')"></div>
+      <div class="parallax-layer fg">
+        <div>
+          <h1>Melhor fusão em 3D 😎</h1>
+          <p>Experimente mover o cursor — cada camada se move em velocidades diferentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="content" id="sobre">
+      <h2>Sobre o Efeito</h2>
+      <p>O efeito 3D é criado com camadas que se movem em velocidades diferentes, simulando profundidade. 
+      Experimente mover o mouse ou tocar na tela para ver a animação reagir em tempo real.</p>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <p>Feito por Derick - (Cursando SENAI)</p>
+  </footer>
+
+  <script>
+    // Seleciona todas as seções de parallax
+    const scenes = document.querySelectorAll('.parallax');
+
+    document.addEventListener('mousemove', (e)=>{
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      scenes.forEach(scene => {
+        const layers = scene.querySelectorAll('.parallax-layer');
+        layers.forEach((layer, i)=>{
+          const depth = i * 40;
+          layer.style.transform = `translateZ(${-300 + depth}px) rotateY(${x * 10}deg) rotateX(${y * -10}deg) scale(${1.1 + i*0.05})`;
+        });
+      });
+    });
+
+    document.addEventListener('touchmove', (e)=>{
+      const touch = e.touches[0];
+      const x = (touch.clientX / window.innerWidth - 0.5) * 2;
+      const y = (touch.clientY / window.innerHeight - 0.5) * 2;
+
+      scenes.forEach(scene => {
+        const layers = scene.querySelectorAll('.parallax-layer');
+        layers.forEach((layer, i)=>{
+          const depth = i * 40;
+          layer.style.transform = `translateZ(${-300 + depth}px) rotateY(${x * 10}deg) rotateX(${y * -10}deg) scale(${1.1 + i*0.05})`;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
